@@ -78,11 +78,75 @@
         gap: 16px;
       }
     }
+
+    #sounds {
+      position: absolute;
+      right: 0;
+      top: 52px;
+      width: 196px;
+      background: #faf9f3f5;
+      padding: 13px 20px;
+      border-radius: 14px;
+      box-shadow: 0 6px 30px #403e2920;
+      font: 14px system-ui;
+      accent-color: #52694d;
+    }
+    #sounds label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 42px;
+      cursor: pointer;
+    }
+    #sounds input {
+      cursor: pointer;
+      width: 18px;
+      height: 18px;
+    }
+    #sounds input[type="range"] {
+      width: 130px;
+    }
+    #speaker.playing .muted,
+    #speaker:not(.playing) .waves {
+      display: none;
+    }
+    #speaker[aria-expanded="true"] {
+      background: #56674918;
+    }
+    @media (max-width: 700px) {
+      #sounds {
+        top: auto;
+        bottom: 52px;
+        right: 50%;
+        transform: translateX(50%);
+      }
+    }
   </style>
   <header>
     <h1>微縮島嶼世界</h1>
     Miniature Island<small>A Little World of Tranquility</small>
   </header>
-  <nav></nav>
+  <nav>
+    <button
+      id="speaker"
+      title="音樂與自然聲"
+      aria-label="音樂與自然聲"
+      aria-expanded="false"
+      aria-controls="sounds"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h4l5-5v16l-5-5H3z" />
+        <path class="muted" d="m16 10 5 5m0-5-5 5" />
+        <path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14" />
+      </svg>
+    </button>
+    <section id="sounds" aria-label="音效設定" hidden>
+      <label>舒緩鋼琴<input type="checkbox" /></label>
+      <label>自然環境音<input type="checkbox" /></label>
+      <label>音量<input type="range" min="0" max="100" value="40" /></label>
+      <output></output>
+    </section>
+  </nav>
+  <script type="module" src="/sound.js"></script>
   <script type="module" src="/main.js"></script>
 </html>
