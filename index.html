@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>微縮島嶼世界 · Miniature Island</title>
+  <style>
+    body {
+      margin: 0;
+      background: #efede8;
+      color: #42463b;
+      overflow: hidden;
+    }
+    header,
+    nav {
+      position: fixed;
+      top: 5vh;
+    }
+    header {
+      left: 4vw;
+      pointer-events: none;
+      font:
+        italic 21px Georgia,
+        serif;
+    }
+    h1 {
+      font:
+        400 clamp(24px, 2.4vw, 42px) "Noto Serif CJK TC",
+        "Songti TC",
+        serif;
+      letter-spacing: 0.14em;
+      margin: 0 0 4px;
+    }
+    small {
+      display: block;
+      font:
+        12px Georgia,
+        serif;
+      letter-spacing: 0.09em;
+      margin-top: 17px;
+    }
+    nav {
+      right: 3.5vw;
+      display: flex;
+      gap: 6px;
+    }
+    button {
+      border: 0;
+      background: none;
+      color: inherit;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+    button:hover,
+    button[aria-pressed="true"] {
+      background: #56674918;
+    }
+    svg {
+      width: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.45;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    @media (max-width: 700px) {
+      header {
+        font-size: 17px;
+        left: 6vw;
+      }
+      nav {
+        top: auto;
+        bottom: 6vh;
+        right: 50%;
+        transform: translateX(50%);
+        gap: 16px;
+      }
+    }
+  </style>
+  <header>
+    <h1>微縮島嶼世界</h1>
+    Miniature Island<small>A Little World of Tranquility</small>
+  </header>
+  <nav></nav>
+  <script type="module" src="/main.js"></script>
+</html>
